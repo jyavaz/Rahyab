@@ -5,12 +5,32 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Unzip source if uploaded as zip
+      - name: Unzip source
         run: if [ -f rahyab.zip ]; then unzip -o rahyab.zip -x '.github/*'; fi
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 17
+      - name: Get Xray core wrapper
+        run: |
+          git clone https://github.com/2dust/AndroidLibXrayLite.git "$RUNNER_TEMP/core"
+          git -C "$RUNNER_TEMP/core" checkout 2588aa7d8eb8
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: ${{ runner.temp }}/core/go.mod
+          cache: false
+      - name: Build Xray core
+        run: |
+          export PATH="$PATH:$(go env GOPATH)/bin"
+          mkdir -p app/libs
+          OUT="$PWD/app/libs/libv2ray.aar"
+          cd "$RUNNER_TEMP/core"
+          go install golang.org/x/mobile/cmd/gomobile@latest
+          go install golang.org/x/mobile/cmd/gobind@latest
+          gomobile init
+          go mod tidy
+          go get golang.org/x/mobile/bind
+          gomobile bind -androidapi 24 -trimpath -ldflags='-s -w -buildid= -checklinkname=0' -o "$OUT" ./
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
