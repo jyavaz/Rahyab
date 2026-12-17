@@ -54,7 +54,7 @@ jobs:
           build() {
             mkdir -p "$OUT/$1"
             CGO_ENABLED=1 GOOS=android GOARCH=$2 GOARM=7 CC="$TOOLS/$3-clang" go build -trimpath \
-              -tags with_quic,with_utls,with_wireguard,with_gvisor,badlinkname,tfogo_checklinkname0 \
+              -tags with_quic,with_openvpn,with_utls,with_wireguard,with_gvisor,badlinkname,tfogo_checklinkname0 \
               -ldflags="-s -w -buildid= -checklinkname=0 -extldflags=-Wl,-z,max-page-size=16384" \
               -o "$OUT/$1/libsingbox.so" ./cmd/sing-box
           }
