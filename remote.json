@@ -1,0 +1,16 @@
+{
+  "message": {
+    "id": "2026-12-18-welcome",
+    "title": "خوش آمدی",
+    "text": "این پیام از راه دور می‌آید. هر وقت خواستی، فقط همین فایل را در ریپو عوض کن؛ لازم نیست نسخه‌ی جدید بدهی.",
+    "level": "info",
+    "url": ""
+  },
+  "min_version": 0,
+  "dns": [
+    { "name": "Shecan", "ip": "178.22.122.100" },
+    { "name": "Electro", "ip": "78.157.42.100" }
+  ],
+  "direct_domains": [],
+  "test_url": "https://www.gstatic.com/generate_204"
+}
